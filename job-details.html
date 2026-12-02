@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Details | AgileTalent Associates</title>
+<meta name="description" content="Review the full job advert and apply through AgileTalent Associates.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://agiletalentassociates.com/job-details.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+:root{--jd-navy:#0B1426;--jd-gold:#F2B705;--jd-line:#DAD7CE;--jd-paper:#FAF8F3}
+.job-page{max-width:900px;margin:0 auto}
+.job-top{padding-top:48px;padding-bottom:18px}
+.job-back{display:inline-block;margin-bottom:22px;font-weight:700}
+.job-kicker{color:#9b7600;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.job-panel{padding:30px;border:1px solid var(--jd-line);border-radius:14px;background:#fff;box-shadow:0 8px 28px rgba(11,20,38,.05)}
+.job-panel h1{margin:0 0 18px;color:var(--jd-navy);line-height:1.25}
+.job-meta{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+.job-meta span{padding:7px 11px;border-radius:6px;background:var(--jd-paper);color:#3d4654;font-size:.88rem}
+.job-section{margin-top:25px}
+.job-section h2{margin:0 0 9px;color:var(--jd-navy);font-size:1.15rem}
+.job-section p{margin:0;white-space:pre-line;overflow-wrap:anywhere;line-height:1.75}
+.job-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px;padding-top:24px;border-top:1px solid var(--jd-line)}
+.job-actions .btn{cursor:pointer}
+.job-status{padding:22px;border-radius:10px;background:var(--jd-paper)}
+.application-area{display:none;margin-top:28px;padding:28px;border:1px solid var(--jd-line);border-radius:14px;background:#fff}
+.application-area.visible{display:block}
+.application-area h2{margin:0 0 8px;color:var(--jd-navy)}
+.application-area>p{margin:0 0 20px;color:#535b68}
+#application-frame{display:block;width:100%;min-height:700px;border:0}
+.job-footer{padding:28px 0 42px;color:#667080;font-size:.9rem}
+@media(max-width:600px){.job-top{padding-top:30px}.job-panel,.application-area{padding:20px}.job-actions{align-items:stretch;flex-direction:column}.job-actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<a class="skip" href="#job-content">Skip to job details</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/index.html" aria-label="AgileTalent Associates home"><img class="mark" src="/Artboard%204%404x.png" alt="AgileTalent Associates"></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
+    <nav id="nav" aria-label="Main navigation"><ul>
+      <li><a href="/index.html">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/services.html">Services</a></li>
+      <li><a href="/recruitment.html">Recruitment</a></li><li><a href="/industries.html">Who We Serve</a></li>
+      <li><a href="/insights.html">Insights</a></li><li><a href="/careers.html" aria-current="page">Careers</a></li>
+      <li><a href="/contact.html">Contact</a></li><li><a class="btn" href="/contact.html">Let’s Talk</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="job-content" class="sec">
+  <div class="wrap job-page">
+    <div class="job-top"><a class="job-back" href="/careers.html#current-vacancies">← Back to vacancies</a><p class="job-kicker">Career opportunity</p></div>
+    <div id="job-status" class="job-status" role="status" aria-live="polite">Loading job details…</div>
+    <article id="job-panel" class="job-panel" hidden>
+      <h1 id="job-title"></h1><div id="job-meta" class="job-meta"></div>
+      <section class="job-section" hidden><h2>Job Summary</h2><p id="job-summary"></p></section>
+      <section class="job-section" hidden><h2>Key Responsibilities</h2><p id="job-responsibilities"></p></section>
+      <section class="job-section" hidden><h2>Requirements</h2><p id="job-requirements"></p></section>
+      <section class="job-section" hidden><h2>Department</h2><p id="job-department"></p></section>
+      <div class="job-actions">
+        <a id="apply-external" class="btn" href="#" hidden>Apply Now</a>
+        <button id="apply-script" class="btn" type="button" hidden>Apply Now</button>
+        <a class="job-back" href="/careers.html#current-vacancies">Back to vacancies</a>
+      </div>
+    </article>
+    <section id="application-area" class="application-area" aria-live="polite">
+      <h2>Submit Your Application</h2><p>Complete the form below and upload your CV for this vacancy.</p>
+      <iframe id="application-frame" title="Job application form" loading="lazy"></iframe>
+    </section>
+    <footer class="job-footer">AgileTalent Associates Limited · Recruitment and HR Consulting in Nigeria</footer>
+  </div>
+</main>
+<script src="/main.js"></script>
+<script>
+(function(){
+'use strict';
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwfdsY72BZPa74n3_HI6MWe9KqGfMp50cT7Jzfw1wRtYhu3QxsVO3hRZSAV49ABZ4Eu/exec';
+const vacancyId=new URLSearchParams(window.location.search).get('id');
+const statusBox=document.getElementById('job-status');
+const jobPanel=document.getElementById('job-panel');
+const applyExternal=document.getElementById('apply-external');
+const applyScript=document.getElementById('apply-script');
+const applicationArea=document.getElementById('application-area');
+const applicationFrame=document.getElementById('application-frame');
+let selectedVacancy=null;
+function setText(id,value){const el=document.getElementById(id);const text=String(value||'').trim();if(!text)return;el.textContent=text;el.parentElement.hidden=false}
+function addMeta(value,label){const text=String(value||'').trim();if(!text)return;const item=document.createElement('span');item.textContent=label?label+': '+text:text;document.getElementById('job-meta').appendChild(item)}
+function validExternalLink(value){const raw=String(value||'').trim();if(!raw)return'';try{const url=new URL(raw);return url.protocol==='https:'||url.protocol==='http:'?url.toString():''}catch(error){return''}}
+function showVacancy(vacancy){
+ selectedVacancy=vacancy;document.title=(vacancy.title||'Job Details')+' | AgileTalent Associates';
+ document.getElementById('job-title').textContent=vacancy.title||'Job Details';
+ addMeta(vacancy.location);addMeta(vacancy.employmentType);addMeta(vacancy.experienceLevel);
+ addMeta(vacancy.salary,'Salary');addMeta(vacancy.deadline,'Application Deadline');addMeta(vacancy.industry,'Industry');
+ setText('job-summary',vacancy.summary);setText('job-responsibilities',vacancy.responsibilities);
+ setText('job-requirements',vacancy.requirements);setText('job-department',vacancy.department);
+ const externalUrl=validExternalLink(vacancy.applicationLink);
+ if(externalUrl){applyExternal.href=externalUrl;applyExternal.hidden=false}
+ else{applyScript.hidden=false;applyScript.addEventListener('click',showEmbeddedApplication)}
+ statusBox.hidden=true;jobPanel.hidden=false;
+}
+function showEmbeddedApplication(){
+ if(!selectedVacancy)return;applicationArea.classList.add('visible');
+ if(!applicationFrame.getAttribute('src')){
+  const formUrl=new URL(APPS_SCRIPT_URL);formUrl.searchParams.set('view','job');
+  formUrl.searchParams.set('vacancyId',selectedVacancy.id);formUrl.searchParams.set('title',selectedVacancy.title);
+  formUrl.searchParams.set('embed','1');applicationFrame.src=formUrl.toString();
+ }
+ applyScript.textContent='Application Form Opened';applyScript.disabled=true;
+ applicationArea.scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.addEventListener('message',function(event){
+ if(event.origin!=='https://script.google.com'||event.source!==applicationFrame.contentWindow)return;
+ const data=event.data||{};
+ if(data.type==='agiletalent-application-form-height'&&Number.isFinite(data.height))
+  applicationFrame.style.height=Math.max(700,data.height+8)+'px';
+});
+if(!vacancyId){statusBox.textContent='The vacancy reference is missing. Please return to the Careers page and select a vacancy.';return}
+window.agileTalentJobDetailsLoaded=function(response){
+ if(!response||response.success!==true||!Array.isArray(response.vacancies)){
+  statusBox.textContent='Job details could not be loaded. Please return to the Careers page and try again.';return;
+ }
+ const vacancy=response.vacancies.find(item=>String(item.id||'').trim()===vacancyId&&String(item.status||'').trim().toLowerCase()==='published');
+ if(!vacancy){statusBox.textContent='This vacancy is closed, has expired, or is no longer available.';return}
+ showVacancy(vacancy);
+};
+const feedScript=document.createElement('script');
+feedScript.src=APPS_SCRIPT_URL+'?callback='+encodeURIComponent('agileTalentJobDetailsLoaded');
+feedScript.async=true;
+feedScript.onerror=function(){statusBox.textContent='Job details could not be loaded. Please refresh the page or try again later.'};
+document.head.appendChild(feedScript);
+window.setTimeout(function(){if(jobPanel.hidden&&statusBox.textContent==='Loading job details…')statusBox.textContent='Job details are taking longer than expected. Please refresh the page and try again.'},15000);
+})();
+</script>
+</body>
+</html>
