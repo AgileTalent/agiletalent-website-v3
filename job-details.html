@@ -113,7 +113,7 @@ function showEmbeddedApplication(){
  applicationArea.scrollIntoView({behavior:'smooth',block:'start'});
 }
 window.addEventListener('message',function(event){
- if(event.origin!=='https://script.google.com'||event.source!==applicationFrame.contentWindow)return;
+ if(event.source!==applicationFrame.contentWindow)return;
  const data=event.data||{};
  if(data.type==='agiletalent-application-form-height'&&Number.isFinite(data.height))
   applicationFrame.style.height=Math.max(700,data.height+8)+'px';
