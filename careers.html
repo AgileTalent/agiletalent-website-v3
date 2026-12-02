@@ -357,14 +357,11 @@
     return element;
   }
 
-  function createApplicationUrl(vacancy) {
+  function createJobDetailsUrl(vacancy) {
     const vacancyId = String(vacancy.id || "").trim();
-    const title = String(vacancy.title || "").trim();
-    if (!vacancyId || !title) return "";
-    const url = new URL(APPS_SCRIPT_URL);
-    url.searchParams.set("view", "job");
-    url.searchParams.set("vacancyId", vacancyId);
-    url.searchParams.set("title", title);
+    if (!vacancyId) return "";
+    const url = new URL("/job-details.html", window.location.origin);
+    url.searchParams.set("id", vacancyId);
     return url.toString();
   }
 
@@ -390,16 +387,16 @@
     addDetail(details, "Industry", vacancy.industry, "Not specified");
     card.appendChild(details);
 
-    const applicationUrl = createApplicationUrl(vacancy);
-    if (applicationUrl) {
+    const detailsUrl = createJobDetailsUrl(vacancy);
+    if (detailsUrl) {
       const action = document.createElement("div");
       action.className = "vacancy-apply";
       const link = document.createElement("a");
       link.className = "btn";
-      link.href = applicationUrl;
+      link.href = detailsUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "Apply Now";
+      link.textContent = "View Details";
       action.appendChild(link);
       card.appendChild(action);
     }
